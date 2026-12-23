@@ -65,3 +65,47 @@ h1{font-size:clamp(39px,9vw,58px)}h2{font-size:clamp(37px,8vw,50px)}h1 em,h2 em,
 @media(max-width:390px){.scene{padding-left:19px;padding-right:19px}.santa-wrap{width:220px;height:220px}.paper{padding:21px 19px 17px}.paper-content{font-size:17px}.pin-wrap{gap:7px}.pin-wrap .primary{font-size:10px;padding:0 12px}}
 @media(min-height:850px){.scene{padding-top:55px;padding-bottom:55px}.santa-wrap{width:270px;height:270px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Новый Дед Мороз */
+.santa-image-wrap {
+  isolation: isolate;
+}
+
+.santa-image {
+  position: relative;
+  z-index: 1;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 24px #020a0d88);
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Сани вдали */
+.distant-sleigh {
+  position: fixed;
+  z-index: 0;
+  left: -40%;
+  top: 18%;
+  font-size: 27px;
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(1px);
+  white-space: nowrap;
+}
+
+.distant-sleigh.fly {
+  animation: sleighFly 13s linear forwards;
+}
+
+@keyframes sleighFly {
+  0% {
+    transform: translateX(0) translateY(0) scale(.7);
+    opacity: 0;
+  }
+  15% { opacity: .22; }
+  70% { opacity: .2; }
+  100% {
+    transform: translateX(155vw) translateY(-35px) scale(.45);
+    opacity: 0;
+  }
+}
