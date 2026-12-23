@@ -91,138 +91,57 @@
     }, 950);
   }
 
-  // Настоящая запись письма WAV
-  $("readAloud").addEventListener("click", async () => {
-    if (!letterAudio) {
-      $("voiceNote").textContent =
-        "Аудиозапись не найдена.";
-      return;
-    }
+  // Настоящая запись письма
+const letterAudio = $("letterAudio");
 
-    try {
-      letterAudio.pause();
-      letterAudio.currentTime = 0;
-
-      await letterAudio.play();
-
-      $("voiceNote").textContent =
-        "Сейчас звучит настоящее письмо. ❤️";
-
-      letterAudio.onended = () => {
-        $("voiceNote").textContent =
-          "Надеюсь, тебе понравилось. ❤️";
-      };
-    } catch (error) {
-      console.error("Audio error:", error);
-
-      $("voiceNote").textContent =
-        "Не удалось запустить запись. Попробуй ещё раз.";
-    }
-  });
-
-  // Тихая новогодняя музыка — колокольчики
-  let musicContext = null;
-  let musicStarted = false;
-
-  function startChristmasMusic() {
-    if (musicStarted) {
-      if (musicContext?.state === "suspended") {
-        musicContext.resume();
-      }
-      return;
-    }
-
-    try {
-      const AudioContext =
-        window.AudioContext || window.webkitAudioContext;
-
-      if (!AudioContext) return;
-
-      musicContext = new AudioContext();
-      musicStarted = true;
-
-      const notes = [
-        659.25,
-        783.99,
-        987.77,
-        783.99,
-        659.25,
-        587.33,
-        659.25,
-        783.99
-      ];
-
-      let index = 0;
-
-      function bell() {
-        if (!musicContext) return;
-
-        if (musicContext.state === "suspended") {
-          musicContext.resume().then(() => bell()).catch(console.error);
-          return;
-        }
-
-        const oscillator = musicContext.createOscillator();
-        const gain = musicContext.createGain();
-
-        oscillator.type = "sine";
-        oscillator.frequency.value =
-          notes[index % notes.length];
-
-        gain.gain.setValueAtTime(
-          0.0001,
-          musicContext.currentTime
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-          0.035,
-          musicContext.currentTime + 0.04
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-          0.0001,
-          musicContext.currentTime + 1.8
-        );
-
-        oscillator.connect(gain);
-        gain.connect(musicContext.destination);
-
-        oscillator.start();
-        oscillator.stop(musicContext.currentTime + 1.9);
-
-        index++;
-
-        setTimeout(bell, 1250);
-      }
-
-      bell();
-
-    } catch (error) {
-      console.error("Music unavailable:", error);
-    }
+$("readAloud").addEventListener("click", async () => {
+  if (!letterAudio) {
+    $("voiceNote").textContent =
+      "Не найден аудиофайл письма в HTML.";
+    return;
   }
 
-  // Сани с оленями пролетают вдали
-  const sleigh = document.querySelector(".distant-sleigh");
+  try {
+    letterAudio.pause();
+    letterAudio.currentTime = 0;
+    letterAudio.load();
 
-  function flySleigh() {
-    if (!sleigh) return;
+    await letterAudio.play();
 
-    sleigh.classList.remove("fly");
+    $("voiceNote").textContent =
+      "Сейчас звучит настоящее письмо. ❤️";
 
-    void sleigh.offsetWidth;
+    letterAudio.onended = () => {
+      $("voiceNote").textContent =
+        "Надеюсь, тебе понравилось. ❤️";
+    };
 
-    sleigh.classList.add("fly");
+  } catch (error) {
+    console.error("Ошибка воспроизведения письма:", error);
 
-    setTimeout(
-      flySleigh,
-      28000 + Math.random() * 15000
-    );
+    $("voiceNote").textContent =
+      "Ошибка аудио: " + error.name +
+      ". Проверь файл letter-voice.wav и его путь.";
+  }
+});
+
+// Настоящая фоновая музыка fon.mp3
+const backgroundMusic = $("backgroundMusic");
+
+async function startChristmasMusic() {
+  if (!backgroundMusic) {
+    console.error("Фоновая музыка не найдена в HTML.");
+    return;
   }
 
-  if (sleigh) {
-    setTimeout(flySleigh, 7000);
+  try {
+    backgroundMusic.volume = 0.15;
+    await backgroundMusic.play();
+
+  } catch (error) {
+    console.error("Ошибка фоновой музыки:", error);
   }
+}
 
   // Продолжение после чтения письма
   $("continue").addEventListener("click", () => {
