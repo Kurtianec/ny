@@ -84,7 +84,7 @@ h1{font-size:clamp(39px,9vw,58px)}h2{font-size:clamp(37px,8vw,50px)}h1 em,h2 em,
 .distant-sleigh {
   position: fixed;
   z-index: 0;
-  left: -40%;
+  right: -40%;
   top: 18%;
   font-size: 27px;
   opacity: 0;
@@ -99,13 +99,20 @@ h1{font-size:clamp(39px,9vw,58px)}h2{font-size:clamp(37px,8vw,50px)}h1 em,h2 em,
 
 @keyframes sleighFly {
   0% {
-    transform: translateX(0) translateY(0) scale(.7);
+    transform: translateX(0) translateY(0) scale(.45);
     opacity: 0;
   }
-  15% { opacity: .22; }
-  70% { opacity: .2; }
+
+  15% {
+    opacity: .2;
+  }
+
+  70% {
+    opacity: .22;
+  }
+
   100% {
-    transform: translateX(155vw) translateY(-35px) scale(.45);
+    transform: translateX(-155vw) translateY(-35px) scale(.7);
     opacity: 0;
   }
 }
