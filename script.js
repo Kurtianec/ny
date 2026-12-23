@@ -28,7 +28,6 @@
   const letterAudio = $("letterAudio");
   const backgroundMusic = $("backgroundMusic");
 
-  // Остановка записи письма
   function stopLetterAudio() {
     if (letterAudio) {
       letterAudio.pause();
@@ -44,7 +43,7 @@
     }
 
     try {
-      backgroundMusic.volume = 0.15;
+      backgroundMusic.volume = 0.075;
 
       if (backgroundMusic.paused) {
         await backgroundMusic.play();
@@ -111,7 +110,7 @@
     }, 950);
   }
 
-  // Настоящая запись письма WAV
+  // Воспроизведение настоящей записи письма MP3
   $("readAloud").addEventListener("click", async () => {
     if (!letterAudio) {
       $("voiceNote").textContent =
@@ -139,7 +138,7 @@
 
       $("voiceNote").textContent =
         "Ошибка аудио: " + error.name +
-        ". Проверь файл letter-voice.wav и его путь.";
+        ". Проверь файл letter-voice.mp3 и его путь.";
     }
   });
 
@@ -201,6 +200,7 @@
         }
       );
 
+      // Увеличенная продолжительность Goodbye
       setTimeout(() => {
         show("finale");
 
@@ -208,7 +208,7 @@
           $("lights").classList.add("on");
         }, 250);
 
-      }, 2600);
+      }, 5000);
 
     }, 1200);
   });
