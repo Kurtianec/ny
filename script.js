@@ -24,13 +24,33 @@
     });
   }
 
-  // Остановка настоящей аудиозаписи
+  // Аудиофайлы
   const letterAudio = $("letterAudio");
+  const backgroundMusic = $("backgroundMusic");
 
+  // Остановка записи письма
   function stopLetterAudio() {
     if (letterAudio) {
       letterAudio.pause();
       letterAudio.currentTime = 0;
+    }
+  }
+
+  // Запуск фоновой музыки
+  async function startChristmasMusic() {
+    if (!backgroundMusic) {
+      console.error("Не найден backgroundMusic в HTML");
+      return;
+    }
+
+    try {
+      backgroundMusic.volume = 0.15;
+
+      if (backgroundMusic.paused) {
+        await backgroundMusic.play();
+      }
+    } catch (error) {
+      console.error("Ошибка фоновой музыки:", error);
     }
   }
 
@@ -91,57 +111,59 @@
     }, 950);
   }
 
-  // Настоящая запись письма
-const letterAudio = $("letterAudio");
-
-$("readAloud").addEventListener("click", async () => {
-  if (!letterAudio) {
-    $("voiceNote").textContent =
-      "Не найден аудиофайл письма в HTML.";
-    return;
-  }
-
-  try {
-    letterAudio.pause();
-    letterAudio.currentTime = 0;
-    letterAudio.load();
-
-    await letterAudio.play();
-
-    $("voiceNote").textContent =
-      "Сейчас звучит настоящее письмо. ❤️";
-
-    letterAudio.onended = () => {
+  // Настоящая запись письма WAV
+  $("readAloud").addEventListener("click", async () => {
+    if (!letterAudio) {
       $("voiceNote").textContent =
-        "Надеюсь, тебе понравилось. ❤️";
-    };
+        "Не найден аудиофайл письма в HTML.";
 
-  } catch (error) {
-    console.error("Ошибка воспроизведения письма:", error);
+      return;
+    }
 
-    $("voiceNote").textContent =
-      "Ошибка аудио: " + error.name +
-      ". Проверь файл letter-voice.wav и его путь.";
+    try {
+      letterAudio.pause();
+      letterAudio.currentTime = 0;
+
+      await letterAudio.play();
+
+      $("voiceNote").textContent =
+        "Сейчас звучит настоящее письмо. ❤️";
+
+      letterAudio.onended = () => {
+        $("voiceNote").textContent =
+          "Надеюсь, тебе понравилось. ❤️";
+      };
+
+    } catch (error) {
+      console.error("Ошибка воспроизведения письма:", error);
+
+      $("voiceNote").textContent =
+        "Ошибка аудио: " + error.name +
+        ". Проверь файл letter-voice.wav и его путь.";
+    }
+  });
+
+  // Сани с оленями летят справа налево
+  const sleigh = document.querySelector(".distant-sleigh");
+
+  function flySleigh() {
+    if (!sleigh) return;
+
+    sleigh.classList.remove("fly");
+
+    void sleigh.offsetWidth;
+
+    sleigh.classList.add("fly");
+
+    setTimeout(
+      flySleigh,
+      28000 + Math.random() * 15000
+    );
   }
-});
 
-// Настоящая фоновая музыка fon.mp3
-const backgroundMusic = $("backgroundMusic");
-
-async function startChristmasMusic() {
-  if (!backgroundMusic) {
-    console.error("Фоновая музыка не найдена в HTML.");
-    return;
+  if (sleigh) {
+    setTimeout(flySleigh, 7000);
   }
-
-  try {
-    backgroundMusic.volume = 0.15;
-    await backgroundMusic.play();
-
-  } catch (error) {
-    console.error("Ошибка фоновой музыки:", error);
-  }
-}
 
   // Продолжение после чтения письма
   $("continue").addEventListener("click", () => {
@@ -259,76 +281,79 @@ async function startChristmasMusic() {
 
   // Снег
   const canvas = $("snow");
-  const ctx = canvas.getContext("2d");
 
-  let w = 0;
-  let h = 0;
-  let flakes = [];
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
 
-  function resize() {
-    const dpr = Math.min(
-      window.devicePixelRatio || 1,
-      2
-    );
+    let w = 0;
+    let h = 0;
+    let flakes = [];
 
-    w = window.innerWidth;
-    h = window.innerHeight;
+    function resize() {
+      const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+      );
 
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
+      w = window.innerWidth;
+      h = window.innerHeight;
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
 
-    flakes = Array.from({
-      length: Math.min(
-        85,
-        Math.max(35, Math.floor(w / 5))
-      )
-    }).map(() => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 0.7 + Math.random() * 2.1,
-      speed: 0.12 + Math.random() * 0.38,
-      drift: (Math.random() - 0.5) * 0.22,
-      phase: Math.random() * Math.PI * 2,
-      rate: 0.004 + Math.random() * 0.009
-    }));
-  }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  function snow() {
-    ctx.clearRect(0, 0, w, h);
+      flakes = Array.from({
+        length: Math.min(
+          85,
+          Math.max(35, Math.floor(w / 5))
+        )
+      }).map(() => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.7 + Math.random() * 2.1,
+        speed: 0.12 + Math.random() * 0.38,
+        drift: (Math.random() - 0.5) * 0.22,
+        phase: Math.random() * Math.PI * 2,
+        rate: 0.004 + Math.random() * 0.009
+      }));
+    }
 
-    flakes.forEach((f) => {
-      f.y += f.speed;
-      f.x += f.drift;
-      f.phase += f.rate;
+    function snow() {
+      ctx.clearRect(0, 0, w, h);
 
-      if (f.y > h + 5) {
-        f.y = -5;
-        f.x = Math.random() * w;
-      }
+      flakes.forEach((f) => {
+        f.y += f.speed;
+        f.x += f.drift;
+        f.phase += f.rate;
 
-      if (f.x > w + 5) f.x = -5;
-      if (f.x < -5) f.x = w + 5;
+        if (f.y > h + 5) {
+          f.y = -5;
+          f.x = Math.random() * w;
+        }
 
-      const alpha =
-        0.12 + (0.5 + 0.5 * Math.sin(f.phase)) * 0.52;
+        if (f.x > w + 5) f.x = -5;
+        if (f.x < -5) f.x = w + 5;
 
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        const alpha =
+          0.12 + (0.5 + 0.5 * Math.sin(f.phase)) * 0.52;
 
-      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
-      ctx.fill();
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+        ctx.fill();
+      });
+
+      requestAnimationFrame(snow);
+    }
+
+    window.addEventListener("resize", resize, {
+      passive: true
     });
 
-    requestAnimationFrame(snow);
+    resize();
+    snow();
   }
-
-  window.addEventListener("resize", resize, {
-    passive: true
-  });
-
-  resize();
-  snow();
 
 })();
